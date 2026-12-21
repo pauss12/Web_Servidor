@@ -8,7 +8,8 @@ const dbConnect = () => {
 
     try {
 
-        mongoose.connect(db_uri)
+        // runtimeAdapters: mongoose 9 (driver 7) carga 'os' con import() dinamico, que Jest no soporta.
+        mongoose.connect(db_uri, { runtimeAdapters: { os: require('os') } })
     }
     catch (error) {
 
