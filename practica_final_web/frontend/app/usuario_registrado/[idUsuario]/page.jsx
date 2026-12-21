@@ -1,5 +1,7 @@
 "use client"
 
+import { use } from 'react'
+
 import EditarUsuario from '@/app/componentes/editarUsuario';
 import { useState, useEffect } from 'react';
 
@@ -35,7 +37,8 @@ async function loadComercios() {
 }
 
 
-function Page({ params }) {
+function Page(props) {
+    const params = use(props.params)
     
     //Variable para el router
     const router = useRouter();

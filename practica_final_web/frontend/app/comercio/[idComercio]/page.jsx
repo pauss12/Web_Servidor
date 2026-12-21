@@ -1,5 +1,7 @@
 "use client"
 
+import { use } from 'react'
+
 import { useState, useEffect } from 'react';
 import EditarComercio from '@/app/componentes/EditarComercio';
 import CartaUsuario from '@/app/componentes/cartas/cartaUsuario.jsx';
@@ -18,7 +20,8 @@ async function loadComercio(idComercio) {
 }
 
 //Funcion PAGE -------------------------------------------------------------------------
-function Page({ params }) {
+function Page(props) {
+    const params = use(props.params)
 
     //Usamos el router -----------------------------
     const router = useRouter();
